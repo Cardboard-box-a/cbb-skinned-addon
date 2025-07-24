@@ -51,11 +51,7 @@ class CBB_OT_SkinnedAnimImporter(Operator, ImportHelper):
         return return_value
 
     def invoke(self, context: Context, event: Event):
-        if self.directory:
-            return context.window_manager.invoke_props_dialog(self)
-            # return self.execute(context)
-        context.window_manager.fileselect_add(self)
-        return {"RUNNING_MODAL"}
+        return self.invoke_popup(context)
 
 class CBB_OT_SkinnedAnimImporterLoaded(Operator):
     bl_idname = "cbb.skinnedanim_import_from_panel"

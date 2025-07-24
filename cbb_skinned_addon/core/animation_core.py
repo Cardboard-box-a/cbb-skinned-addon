@@ -18,8 +18,16 @@ def import_animation_from_files(debug: bool, file_name: str, directory: str, app
     
     return_value = {"CANCELLED"}
     
-    if file_name.casefold().endswith(".skinnedanim"):
+    has_legacy_animation_name = file_name.casefold().endswith(".skinnedanimation")
+    
+    if file_name.casefold().endswith(".skinnedanim") or has_legacy_animation_name:
+        
         filepath: Path = Path(directory) / file_name
+        if has_legacy_animation_name == True:
+            filepath = filepath.with_suffix(".skinnedanim")
+            if filepath.is_file() == False:
+                msg_handler.report("ERROR", f"Path [{file_name}] is of the legacy animation type, but the file it points to does not exist as a .skinnedanim file. Real '.skinnedanimation' files are not supported.")
+                return return_value
 
         anim_bone_amount = 0
         total_frames = 0

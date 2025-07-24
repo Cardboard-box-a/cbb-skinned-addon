@@ -21,7 +21,7 @@ import io
 from typing import NamedTuple, Optional
 from pathlib import Path
 
-already_registered = False
+_usage_counter = 0
 class CoordsSys(Enum):
         Blender = 0
         Unity = 1
@@ -263,95 +263,58 @@ class Utils(Operator):
     # -----------------------------------UNITY--------------------------------------------------------------
     
     @staticmethod
-    def __convert_vector3f_unity_to_blender(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((-pos_x, -pos_z, pos_y))
-        else:
+    def __convert_vector3f_unity_to_blender(pos_x, pos_y, pos_z) -> Vector:
             return Vector((pos_x, pos_z, pos_y))
     
     @staticmethod
-    def __convert_quaternion_unity_to_blender(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((-quat_w, -quat_x, -quat_z, quat_y))
-        else:
+    def __convert_quaternion_unity_to_blender(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, -quat_x, -quat_z, -quat_y))
 
 
     @staticmethod
-    def __convert_vector3f_blender_to_unity(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((-pos_x, pos_z, -pos_y))
-        else:
+    def __convert_vector3f_blender_to_unity(pos_x, pos_y, pos_z) -> Vector:
             return Vector((pos_x, pos_z, pos_y))
     
     @staticmethod
-    def __convert_quaternion_blender_to_unity(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((-quat_w, -quat_x, quat_z, -quat_y))
-        else:
+    def __convert_quaternion_blender_to_unity(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, -quat_x, -quat_z, -quat_y))
     
     # -----------------------------------3DSMAX--------------------------------------------------------------
     
     @staticmethod
-    def __convert_vector3f_3dsmax_to_blender(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((pos_x, pos_y, pos_z))
-        else:
+    def __convert_vector3f_3dsmax_to_blender(pos_x, pos_y, pos_z) -> Vector:
             return Vector((-pos_x, -pos_y, pos_z))
 
     @staticmethod
-    def __convert_quaternion_3dsmax_to_blender(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((quat_w, quat_x, quat_y, quat_z))
-        else:
+    def __convert_quaternion_3dsmax_to_blender(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, -quat_x, -quat_y, quat_z))
 
     
     @staticmethod
-    def __convert_vector3f_blender_to_3dsmax(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((pos_x, pos_y, pos_z))
-        else:
+    def __convert_vector3f_blender_to_3dsmax(pos_x, pos_y, pos_z) -> Vector:
             return Vector((-pos_x, -pos_y, pos_z))
     
     @staticmethod
-    def __convert_quaternion_blender_to_3dsmax(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((quat_w, quat_x, quat_y, quat_z))
-        else:
+    def __convert_quaternion_blender_to_3dsmax(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, -quat_x, -quat_y, quat_z))
     
     # -----------------------------------3DSMAX INVERSE Y--------------------------------------------------------------
      
     @staticmethod
-    def __convert_vector3f_3dsmax_inverse_y_to_blender(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((-pos_x, -pos_y, pos_z))
-        else:
+    def __convert_vector3f_3dsmax_inverse_y_to_blender(pos_x, pos_y, pos_z) -> Vector:
             return Vector((pos_x, pos_y, pos_z))
 
     @staticmethod
-    def __convert_quaternion_3dsmax_inverse_y_to_blender(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((quat_w, -quat_x, -quat_y, quat_z))
-            
-        else:
+    def __convert_quaternion_3dsmax_inverse_y_to_blender(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, quat_x, quat_y, quat_z))
 
     
     @staticmethod
-    def __convert_vector3f_blender_to_3dsmax_inverse_y(pos_x, pos_y, pos_z, y_minus_is_forward) -> Vector:
-        if y_minus_is_forward == True:
-            return Vector((-pos_x, -pos_y, pos_z))
-        else:
+    def __convert_vector3f_blender_to_3dsmax_inverse_y(pos_x, pos_y, pos_z) -> Vector:
             return Vector((pos_x, pos_y, pos_z))
     
     @staticmethod
-    def __convert_quaternion_blender_to_3dsmax_inverse_y(quat_x, quat_y, quat_z, quat_w, y_minus_is_forward) -> Quaternion:
-        if y_minus_is_forward == True:
-            return Quaternion((quat_w, -quat_x, -quat_y, quat_z))
-        else:
+    def __convert_quaternion_blender_to_3dsmax_inverse_y(quat_x, quat_y, quat_z, quat_w) -> Quaternion:
             return Quaternion((quat_w, quat_x, quat_y, quat_z))
     
     
@@ -397,12 +360,12 @@ class Utils(Operator):
         }
     
     @staticmethod
-    def convert_vector3f(source: CoordsSys, target: CoordsSys, position: Vector,  y_minus_is_forward: bool) -> Vector:
+    def convert_vector3f(source: CoordsSys, target: CoordsSys, position: Vector) -> Vector:
         conversion_function = Utils.vector3f_conversions.get((source, target))
         if conversion_function is None:
             raise ValueError(f"Unsupported conversion from {source} to {target}")
 
-        return conversion_function(position.x, position.y, position.z, y_minus_is_forward)
+        return conversion_function(position.x, position.y, position.z)
 
     rotation_conversions = {
             (CoordsSys.Unity, CoordsSys.Blender): __convert_quaternion_unity_to_blender,
@@ -414,34 +377,33 @@ class Utils(Operator):
         }
     
     @staticmethod
-    def convert_quaternion(source: CoordsSys, target: CoordsSys, rotation: Quaternion, y_minus_is_forward: bool = False) -> Quaternion:
+    def convert_quaternion(source: CoordsSys, target: CoordsSys, rotation: Quaternion) -> Quaternion:
         conversion_function = Utils.rotation_conversions.get((source, target))
         if conversion_function is None:
             raise ValueError(f"Unsupported conversion from {source} to {target}")
 
-        return conversion_function(rotation.x, rotation.y, rotation.z, rotation.w, y_minus_is_forward)
+        return conversion_function(rotation.x, rotation.y, rotation.z, rotation.w)
     
     class CoordinatesConverter:
         """
         Class used to make conversion calls more direct and less verbose.
         """
-        def __init__(self, source: CoordsSys, target: CoordsSys, y_minus_is_forward: bool = False):
+        def __init__(self, source: CoordsSys, target: CoordsSys):
             self.source = source
             self.target = target
-            self.y_minus_is_forward = y_minus_is_forward
 
         def convert_vector3f(self, position: Vector) -> Vector:
-            return Utils.convert_vector3f(self.source, self.target, position, self.y_minus_is_forward)
+            return Utils.convert_vector3f(self.source, self.target, position)
 
         def convert_quaternion(self, quaternion: Quaternion) -> Quaternion:
-            return Utils.convert_quaternion(self.source, self.target, quaternion, self.y_minus_is_forward)
+            return Utils.convert_quaternion(self.source, self.target, quaternion)
         
         def convert_matrix(self, matrix: Matrix) -> Matrix:
             translation, rotation, scale = Utils.decompose_matrix_position_rotation_scale(matrix)
         
-            new_translation = Utils.convert_vector3f(self.source, self.target, translation, self.y_minus_is_forward)
+            new_translation = Utils.convert_vector3f(self.source, self.target, translation)
             
-            new_rotation = Utils.convert_quaternion(self.source, self.target, rotation, self.y_minus_is_forward)
+            new_rotation = Utils.convert_quaternion(self.source, self.target, rotation)
             
             return Utils.compose_matrix_from_position_rotation_scale(new_translation, new_rotation, scale)
         
@@ -583,31 +545,50 @@ class Utils(Operator):
             self.file.write(struct.pack(f"{self.endianness}?", bool))
         
         def read_fixed_string(self, length_in_bytes: int, encoding: str) -> str:
-            result = []
-            bytes_read = 0
-            decoder = codecs.getincrementaldecoder(encoding)()
-            
-            while bytes_read < length_in_bytes:
-                byte = self.file.read(1)
-                bytes_read += 1
+            """
+            Read a fixed-length string from file that may be null-terminated.
+            Args:
+                length_in_bytes: The maximum number of bytes to read
+                encoding: The character encoding to use
                 
-                try:
-                    char = decoder.decode(byte)
+            Returns:
+                The decoded string up to a null terminator or the specified length
+            """
+            # Determine the null terminator representation for this encoding
+            # Use explicit endianness for multi-byte encodings to avoid BOM
+            null_encoding = encoding
+            if encoding.lower().startswith('utf'):
+                if encoding.lower() == 'utf-16':
+                    null_encoding = 'utf-16le'
+                elif encoding.lower() == 'utf-32':
+                    null_encoding = 'utf-32le'
                     
-                    if char == '\x00':
-                        break
-                        
-                    if char:
-                        result.append(char)
-                        
-                except UnicodeDecodeError:
-                    continue
+            null_bytes = '\x00'.encode(null_encoding)
+            null_bytes_len = len(null_bytes)
             
-            remaining = length_in_bytes - bytes_read
-            if remaining > 0:
-                self.file.seek(remaining, 1)
-                
-            return ''.join(result)
+            raw_bytes = self.file.read(length_in_bytes)
+            
+            null_pos = -1
+            for i in range(0, len(raw_bytes) - null_bytes_len + 1, null_bytes_len):
+                if raw_bytes[i:i + null_bytes_len] == null_bytes:
+                    null_pos = i
+                    break
+            
+            if null_pos >= 0:
+                string_bytes = raw_bytes[:null_pos]
+            else:
+                string_bytes = raw_bytes
+            
+            try:
+                return string_bytes.decode(encoding)
+            except UnicodeDecodeError as original_error:
+                raise UnicodeDecodeError(
+                    encoding,             
+                    string_bytes,         
+                    original_error.start, 
+                    original_error.end,   
+                    f"Invalid {encoding} sequence in fixed-length string. String bytes [{string_bytes}]. Raw bytes [{raw_bytes}]. Start/End = {original_error.start}/{original_error.end}. Encoded null representation: {null_bytes}. Null position: {null_pos}."
+                )
         
         def write_fixed_string(self, length_in_bytes: int, encoding: str, string: str):
             self.file.write(string.encode(encoding).ljust(length_in_bytes, b'\x00'))
@@ -765,8 +746,8 @@ class Utils(Operator):
             old_area_ui_type = area.ui_type
             
             # Redraw nodes in the node tree
-            if fast == False:
-                area.ui_type = 'ShaderNodeTree'
+            if fast == False and hasattr(context.area, 'ui_type'):
+                context.area.ui_type = 'ShaderNodeTree'
                 bpy.ops.wm.redraw_timer(type='DRAW_WIN', iterations=1)
 
             outputnodes = [node for node in ntree.nodes if not node.outputs and any(input.is_linked for input in node.inputs)]
@@ -806,7 +787,14 @@ class Utils(Operator):
                 self.average_y = 0
                 nodes = list(a[level])
                 self.nodes_arrange(nodes, level, margin_x, margin_y)
-            area.ui_type = old_area_ui_type
+                
+            if old_area_ui_type and hasattr(context.area, 'ui_type'):
+                try:
+                    context.area.ui_type = old_area_ui_type
+                except TypeError:
+                    # Fallback to a known valid type if restoration fails
+                    context.area.ui_type = 'VIEW_3D'
+            
             return None
         
         def arrange_nodes_no_context(self, ntree: bpy.types.NodeTree, margin_x: int, margin_y: int):
@@ -907,6 +895,36 @@ class Utils(Operator):
         var.targets[0].id = target_obj
         var.targets[0].data_path = f'{target_prop}'
         driver.expression = expression
+        
+    @staticmethod
+    def create_driver_single_new(target_rna_item, # The RNA item that has the property (e.g., a node socket)
+                                 property_name_string: str, # e.g., "default_value"
+                                 property_index: int,       # e.g., 0 for R, 1 for G, -1 if not an array
+                                 var_name: str,
+                                 source_object_id: bpy.types.ID, # The ID data-block (e.g., material)
+                                 source_prop_datapath: str, # Data path on the source_object_id
+                                 expression: str):
+        
+        # Add the driver to the specified index of the property
+        # If property_index is -1, it's added to the property directly (if not an array/scalar)
+        driver_fcurve = target_rna_item.driver_add(property_name_string, property_index)
+        driver = driver_fcurve.driver # Get the driver object from the FCurve
+
+        driver.type = 'SCRIPTED'
+        
+        # Remove any pre-existing variables to avoid duplicates if re-running
+        for v in list(driver.variables): # Iterate over a copy for safe removal
+            driver.variables.remove(v)
+            
+        var = driver.variables.new()
+        var.name = var_name
+        var.type = "SINGLE_PROP"
+        
+        var.targets[0].id_type = source_object_id.rna_type.identifier.upper() # More robust e.g. "MATERIAL"
+        var.targets[0].id = source_object_id
+        var.targets[0].data_path = source_prop_datapath # This needs to be the full path from the ID
+        
+        driver.expression = expression
 
 # -----------------------------------CUSTOM DATA TYPES--------------------------------------------------------------
     
@@ -918,16 +936,16 @@ class Vector3Int(NamedTuple):
 # ------------------------------------------------------------------------------------------------------------------
 
 def register():
-    global already_registered
-    if already_registered == False:
+    global _usage_counter
+    if _usage_counter == 0:
         bpy.utils.register_class(Utils)
-        already_registered = True
+    _usage_counter += 1
 
 def unregister():
-    global already_registered
-    if already_registered == True:
+    global _usage_counter
+    _usage_counter -= 1
+    if _usage_counter <= 0:
         bpy.utils.unregister_class(Utils)
-        already_registered = False
 
 if __name__ == "__main__":
     register()

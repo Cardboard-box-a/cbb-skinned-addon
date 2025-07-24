@@ -60,10 +60,7 @@ class CBB_OT_SkinnedMeshImporter(Operator, ImportHelper):
 
 
     def invoke(self, context: Context, event: Event):
-        if self.directory:
-            return context.window_manager.invoke_props_dialog(self)
-        context.window_manager.fileselect_add(self)
-        return {"RUNNING_MODAL"}
+        return self.invoke_popup(context)
     
 class CBB_OT_SkinnedMeshImportLoaded(bpy.types.Operator):
     bl_idname = "cbb.skinnedmesh_import_from_panel"

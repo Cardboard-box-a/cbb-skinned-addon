@@ -46,10 +46,7 @@ class CBB_OT_SkeletonImporter(Operator, ImportHelper):
         return return_value
 
     def invoke(self, context: Context, event: Event):
-        if self.directory:
-            return context.window_manager.invoke_props_dialog(self)
-        context.window_manager.fileselect_add(self)
-        return {"RUNNING_MODAL"}
+        return self.invoke_popup(context)
 
 class CBB_OT_SkeletonImportLoaded(Operator):
     bl_idname = "cbb.skeleton_import_from_panel"
