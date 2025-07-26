@@ -319,8 +319,8 @@ class SkeletonData:
         if len(bones) == 0:
             msg_handler.report("ERROR", f"Armature [{armature_object.name}] has no bones in it.")
             return
-        if len(bones) > 256:
-            msg_handler.report("ERROR", f"Armature [{armature_object.name}] has more than 256 bones.")
+        if len(bones) > 512:
+            msg_handler.report("ERROR", f"Armature [{armature_object.name}] has more than 512 bones.")
             return
         
         existing_bone_names: list[str] = []

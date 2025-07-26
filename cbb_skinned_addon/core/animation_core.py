@@ -158,8 +158,15 @@ def import_animation_from_files(debug: bool, file_name: str, directory: str, app
                 # Read BoneMapping
                 opened_file.seek(8, 1)  # Skip BoneMapHeader
                 for i in range(anim_bone_amount):
-                    bone_id_for_pos, used_in_frames_pos, bone_id_for_rot, used_in_frames_rot = reader.read_values("4B", 4)
-                    if used_in_frames_pos == 0xF0:
+                    bone_pos_config = reader.read_short()
+                    bone_rot_config = reader.read_short()
+                    
+                    bone_id_for_pos = bone_pos_config & 0x0FFF
+                    used_in_frames_pos = bone_pos_config & 0xF000
+                    bone_id_for_rot = bone_rot_config & 0x0FFF
+                    used_in_frames_rot = bone_rot_config & 0xF000
+                    
+                    if used_in_frames_pos == 0xF000:
                         inverse_dynamic_pos_bones_map[i] = len(dynamic_pos_bones)
                         dynamic_pos_bones.append(i)
                         is_bone_fixed_pos.append(False)
@@ -167,7 +174,7 @@ def import_animation_from_files(debug: bool, file_name: str, directory: str, app
                         inverse_static_pos_bones_map[i] = len(static_pos_bones)
                         static_pos_bones.append(i)
                         is_bone_fixed_pos.append(True)
-                    if used_in_frames_rot == 0xF0:
+                    if used_in_frames_rot == 0xF000:
                         inverse_dynamic_rot_bones_map[i] = len(dynamic_rot_bones)
                         dynamic_rot_bones.append(i)
                         is_bone_fixed_rot.append(False)

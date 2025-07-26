@@ -254,14 +254,14 @@ class CBB_OT_SkinnedAnimExporter(Operator, ExportHelper):
             
             if has_position_keyframes:
                 dynamic_position_bones.append(bone_id)
-                used_in_frames_positions_flag.append(0xF0)
+                used_in_frames_positions_flag.append(0xF000)
             else:
                 static_position_bones.append(bone_id)
                 used_in_frames_positions_flag.append(0)
 
             if has_rotation_keyframes:
                 dynamic_rotation_bones.append(bone_id)
-                used_in_frames_rotations_flag.append(0xF0)
+                used_in_frames_rotations_flag.append(0xF000)
             else:
                 static_rotation_bones.append(bone_id)
                 used_in_frames_rotations_flag.append(0)
@@ -402,29 +402,33 @@ class CBB_OT_SkinnedAnimExporter(Operator, ExportHelper):
             not_used_in_frames_rotations = []
 
             for i in range(animation_bone_amount):
-                if used_in_frames_positions_flag[i] == 0xF0:
+                if used_in_frames_positions_flag[i] == 0xF000:
                     used_in_frames_positions.append(len(used_in_frames_positions))
                 else:
                     not_used_in_frames_positions.append(len(not_used_in_frames_positions))
 
-                if used_in_frames_rotations_flag[i] == 0xF0:
+                if used_in_frames_rotations_flag[i] == 0xF000:
                     used_in_frames_rotations.append(len(used_in_frames_rotations))
                 else:
                     not_used_in_frames_rotations.append(len(not_used_in_frames_rotations))
 
             # Writing the bone map structure
             for i in range(animation_bone_amount):
-                if used_in_frames_positions_flag[i] == 0xF0:
-                    writer.write_ubyte(used_in_frames_positions.pop(0))
+                pos_map_to_write = 0
+                if used_in_frames_positions_flag[i] == 0xF000:
+                    pos_map_to_write = used_in_frames_positions.pop(0)
                 else:
-                    writer.write_ubyte(not_used_in_frames_positions.pop(0))
-                writer.write_ubyte(used_in_frames_positions_flag[i])
-
-                if used_in_frames_rotations_flag[i] == 0xF0:
-                    writer.write_ubyte(used_in_frames_rotations.pop(0))
+                    pos_map_to_write = not_used_in_frames_positions.pop(0)
+                pos_map_to_write |= used_in_frames_positions_flag[i]
+                writer.write_ushort(pos_map_to_write)
+                
+                rot_map_to_write = 0
+                if used_in_frames_rotations_flag[i] == 0xF000:
+                    rot_map_to_write = used_in_frames_rotations.pop(0)
                 else:
-                    writer.write_ubyte(not_used_in_frames_rotations.pop(0))
-                writer.write_ubyte(used_in_frames_rotations_flag[i])
+                    rot_map_to_write = not_used_in_frames_rotations.pop(0)
+                rot_map_to_write |= used_in_frames_rotations_flag[i]
+                writer.write_ushort(rot_map_to_write)
 
             # Writing the total size of the file
             file_size = opened_file.tell()
